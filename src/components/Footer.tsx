@@ -39,7 +39,7 @@ export const Footer: React.FC<FooterProps> = ({ setActivePage }) => {
             </div>
             <div className="pt-2 text-xs text-emerald-400/90 border-t border-slate-800/80 space-y-1">
               <p>
-                <strong>Giáo viên thực hiện phần mềm:</strong> Hồng Ngọc Diệu An – GV Tin học, THPT Châu Thị Tế
+                <strong>Giáo viên hướng dẫn:</strong> Hồng Ngọc Diệu An – GV Tin học, THPT Châu Thị Tế
               </p>
               <p>
                 <strong>Nhóm học sinh nghiên cứu:</strong> Lê Quốc Anh, Lê Thiên Tường
