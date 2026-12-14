@@ -168,7 +168,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
           <div className="md:col-span-6 space-y-2 border-b md:border-b-0 md:border-r border-emerald-800/60 pb-5 md:pb-0 md:pr-6">
             <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300 uppercase tracking-wider">
               <UserCheck className="w-4 h-4 text-emerald-400" />
-              <span>Giáo viên thực hiện phần mềm</span>
+              <span>Giáo viên hướng dẫn</span>
             </div>
             <h3 className="text-lg sm:text-xl font-bold text-white">
               Hồng Ngọc Diệu An
