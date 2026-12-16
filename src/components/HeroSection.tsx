@@ -24,9 +24,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 Trường THPT Châu Thị Tế · Phường Vĩnh Tế · Tỉnh An Giang
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight" style={{ textWrap: 'balance' }}>
-                Trợ lý tra cứu tuyển sinh – THPT Châu Thị Tế – Tuyển sinh 2027
-              </h1>
+              <div className="space-y-3">
+                <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] xl:text-[2.9rem] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                  HÀNH TRÌNH{' '}
+                  <span className="text-emerald-700 inline-block">
+                    CHẠM TƯƠNG LAI
+                  </span>
+                </h1>
+
+                <p className="text-base sm:text-lg lg:text-xl font-semibold text-emerald-800 tracking-tight leading-snug">
+                  Hiểu mình – Chọn ngành – Kiến tạo tương lai.
+                </p>
+              </div>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
                 Ứng dụng đồng hành cùng quý phụ huynh và các em học sinh THPT trong hành trình khám phá
@@ -94,49 +103,64 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </section>
 
-      {/* Project Research & Development Team Section */}
+      {/* Project Research & Guidance Team Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-gradient-to-r from-emerald-900 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-800/40">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <div className="md:col-span-6 space-y-2 border-b md:border-b-0 md:border-r border-emerald-800/60 pb-5 md:pb-0 md:pr-6">
+          <div className="pb-4 mb-5 border-b border-emerald-800/60">
+            <h2 className="text-sm sm:text-base font-bold text-emerald-300 uppercase tracking-wider">
+              ĐỘI NGŨ
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Advisor Column */}
+            <div className="lg:col-span-5 space-y-2.5 border-b lg:border-b-0 lg:border-r border-emerald-800/60 pb-5 lg:pb-0 lg:pr-6">
               <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300 uppercase tracking-wider">
-                <UserCheck className="w-4 h-4 text-emerald-400" />
+                <UserCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Giáo viên hướng dẫn</span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-white">
-                Hồng Ngọc Diệu An
-              </h3>
-              <p className="text-xs sm:text-sm text-emerald-100 font-medium leading-relaxed">
-                Giáo viên bộ môn Tin học – Trường THPT Châu Thị Tế
-              </p>
-              <p className="text-xs text-slate-300 pt-1 leading-relaxed">
-                Chủ nhiệm đề tài ứng dụng công nghệ thông tin trong định hướng nghề nghiệp và tra cứu tuyển sinh đại học cho học sinh THPT năm 2027.
-              </p>
+              <div className="p-4 rounded-xl bg-white/5 backdrop-blur-xs border border-emerald-700/40 space-y-1.5">
+                <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
+                  Hồng Ngọc Diệu An
+                </h3>
+                <p className="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+                  Định hướng, hướng dẫn chuyên môn.
+                </p>
+              </div>
             </div>
 
-            <div className="md:col-span-6 space-y-2 md:pl-2">
+            {/* Student Researchers Column */}
+            <div className="lg:col-span-7 space-y-2.5 lg:pl-1">
               <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300 uppercase tracking-wider">
-                <Users className="w-4 h-4 text-emerald-400" />
-                <span>Nhóm học sinh thực hiện nghiên cứu</span>
+                <Users className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>Học sinh nghiên cứu</span>
               </div>
-              <div className="space-y-2 pt-1">
-                <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
-                  <span className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center justify-center font-bold text-xs shrink-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
+                  <span className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                     1
                   </span>
-                  <div>
-                    <h4 className="text-sm font-bold text-white">Lê Quốc Anh</h4>
-                    <span className="text-[11px] text-slate-300">Học sinh nghiên cứu khảo sát & tổng hợp dữ liệu</span>
+                  <div className="min-w-0 space-y-1">
+                    <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+                      Lê Quốc Anh
+                    </h3>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      Tham gia nghiên cứu, xây dựng và hoàn thiện các chức năng kỹ thuật của ứng dụng.
+                    </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
-                  <span className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
+                  <span className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                     2
                   </span>
-                  <div>
-                    <h4 className="text-sm font-bold text-white">Lê Thiên Tường</h4>
-                    <span className="text-[11px] text-slate-300">Học sinh nghiên cứu phương án tuyển sinh 2027 & RIASEC</span>
+                  <div className="min-w-0 space-y-1">
+                    <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+                      Lê Thiên Tường
+                    </h3>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      Tham gia nghiên cứu nội dung hướng nghiệp, dữ liệu tuyển sinh và kiểm thử sản phẩm.
+                    </p>
                   </div>
                 </div>
               </div>

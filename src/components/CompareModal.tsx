@@ -1,6 +1,8 @@
 import React from 'react';
 import { University } from '../types/admissions';
 import { X, ExternalLink, Trash2 } from 'lucide-react';
+import { DataDisclaimer } from './DataDisclaimer';
+import { PhoneLinks } from './PhoneLinks';
 
 interface CompareModalProps {
   universities: University[];
@@ -39,8 +41,9 @@ export const CompareModal: React.FC<CompareModalProps> = ({
         </div>
 
         {/* Comparison Table */}
-        <div className="p-6 overflow-x-auto">
-          <table className="w-full text-xs border-collapse">
+        <div className="p-6 space-y-5">
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs border-collapse">
             <thead>
               <tr className="border-b border-slate-200">
                 <th className="p-3 text-left w-36 text-slate-500 font-bold uppercase tracking-wider bg-slate-50">
@@ -71,9 +74,32 @@ export const CompareModal: React.FC<CompareModalProps> = ({
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
               <tr>
-                <td className="p-3 font-semibold bg-slate-50 text-slate-900">Khu vực</td>
+                <td className="p-3 font-semibold bg-slate-50 text-slate-900">Địa chỉ trụ sở</td>
                 {universities.map((uni) => (
-                  <td key={uni.id} className="p-3">{uni.regionLabel} ({uni.city})</td>
+                  <td key={uni.id} className="p-3 space-y-1">
+                    <div className="font-medium text-slate-900">{uni.address}</div>
+                    {uni.campuses && uni.campuses.length > 1 && (
+                      <div className="text-[11px] text-slate-500">
+                        {uni.regionLabel} · {uni.campuses.length} cơ sở / phân hiệu
+                      </div>
+                    )}
+                  </td>
+                ))}
+              </tr>
+
+              <tr>
+                <td className="p-3 font-semibold bg-slate-50 text-slate-900">Điện thoại tuyển sinh</td>
+                {universities.map((uni) => (
+                  <td key={uni.id} className="p-3 space-y-0.5">
+                    <div>
+                      <PhoneLinks value={uni.contactPhone} />
+                    </div>
+                    {uni.contactPhoneNote && (
+                      <div className="text-[11px] text-slate-500">
+                        {uni.contactPhoneNote}
+                      </div>
+                    )}
+                  </td>
                 ))}
               </tr>
 
@@ -157,10 +183,18 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                       <a
                         href={uni.website}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="text-xs text-slate-500 hover:text-emerald-700 flex items-center gap-1 justify-center"
                       >
                         Website tuyển sinh <ExternalLink className="w-3 h-3" />
+                      </a>
+                      <a
+                        href={uni.verificationSourceUrl || uni.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] text-emerald-700 hover:underline flex items-center gap-1 justify-center"
+                      >
+                        Nguồn chính thức{uni.verifiedAt ? ` (${uni.verifiedAt})` : ''} <ExternalLink className="w-2.5 h-2.5" />
                       </a>
                     </div>
                   </td>
@@ -168,6 +202,10 @@ export const CompareModal: React.FC<CompareModalProps> = ({
               </tr>
             </tbody>
           </table>
+          </div>
+
+          {/* Data Reliability Disclaimer */}
+          <DataDisclaimer className="border-slate-100" />
         </div>
 
         {/* Footer */}

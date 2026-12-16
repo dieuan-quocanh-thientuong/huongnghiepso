@@ -13,10 +13,13 @@ import {
   School,
   GraduationCap,
   MapPin,
+  Phone,
   Calendar,
   Sparkles,
   MessageSquare,
 } from 'lucide-react';
+import { DataDisclaimer } from './DataDisclaimer';
+import { PhoneLinks } from './PhoneLinks';
 
 interface ResultViewProps {
   result: QuizResult;
@@ -355,9 +358,15 @@ export const ResultView: React.FC<ResultViewProps> = ({
                   {uni.name}
                 </h3>
                 <div className="text-xs text-slate-600 space-y-1">
-                  <div className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                    <span>{uni.city}</span>
+                  <div className="flex items-start gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                    <span>{uni.address}</span>
+                  </div>
+                  <div className="flex items-start gap-1.5">
+                    <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>
+                      <PhoneLinks value={uni.contactPhone} />
+                    </span>
                   </div>
                   <div>
                     Điểm chuẩn tham khảo: <strong>{uni.benchmarkRange}</strong>
@@ -368,25 +377,38 @@ export const ResultView: React.FC<ResultViewProps> = ({
                 </div>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
+              <div className="pt-3 mt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <button
                   onClick={() => onSelectUniversity(uni)}
                   className="text-xs font-semibold text-emerald-700 hover:text-emerald-900 flex items-center gap-1 cursor-pointer"
                 >
                   Xem chi tiết trường <ArrowRight className="w-3.5 h-3.5" />
                 </button>
-                <a
-                  href={uni.website}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-xs text-slate-400 hover:text-slate-600 flex items-center gap-1"
-                >
-                  Website <ExternalLink className="w-3 h-3" />
-                </a>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={uni.verificationSourceUrl || uni.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] text-emerald-700 hover:underline flex items-center gap-1"
+                  >
+                    Nguồn chính thức <ExternalLink className="w-2.5 h-2.5" />
+                  </a>
+                  <a
+                    href={uni.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-slate-400 hover:text-slate-600 flex items-center gap-1"
+                  >
+                    Website <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
               </div>
             </div>
           ))}
         </div>
+
+        {/* Data Reliability Disclaimer */}
+        <DataDisclaimer className="border-slate-100" />
       </div>
 
       {/* Strategic Advice for Chau Thi Te Students & Parents */}

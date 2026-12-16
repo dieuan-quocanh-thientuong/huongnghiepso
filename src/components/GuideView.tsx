@@ -10,9 +10,8 @@ import {
   ArrowRight,
   MapPin,
   Calendar,
-  UserCheck,
-  Users,
 } from 'lucide-react';
+import { DataDisclaimer } from './DataDisclaimer';
 
 interface GuideViewProps {
   setActivePage: (page: ActivePage) => void;
@@ -31,7 +30,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
           Cẩm nang tuyển sinh 2027 · THPT Châu Thị Tế
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-          Quy Chế Tuyển Sinh 2027 & Chiến Lược Cho Học Sinh Châu Đốc
+          Quy Chế Tuyển Sinh 2027 & Chiến Lược Cho Học Sinh
         </h1>
         <p className="text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
           Tổng hợp toàn bộ thông tin quan trọng về kỳ thi tốt nghiệp THPT theo Chương trình GDPT 2018,
@@ -162,54 +161,8 @@ export const GuideView: React.FC<GuideViewProps> = ({
         </div>
       </div>
 
-      {/* Project Research & Author Team Card */}
-      <div className="bg-gradient-to-r from-emerald-900 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm border border-emerald-800/40">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div className="md:col-span-6 space-y-2 border-b md:border-b-0 md:border-r border-emerald-800/60 pb-5 md:pb-0 md:pr-6">
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300 uppercase tracking-wider">
-              <UserCheck className="w-4 h-4 text-emerald-400" />
-              <span>Giáo viên hướng dẫn</span>
-            </div>
-            <h3 className="text-lg sm:text-xl font-bold text-white">
-              Hồng Ngọc Diệu An
-            </h3>
-            <p className="text-xs sm:text-sm text-emerald-100 font-medium leading-relaxed">
-              Giáo viên bộ môn Tin học – Trường THPT Châu Thị Tế
-            </p>
-            <p className="text-xs text-slate-300 pt-1 leading-relaxed">
-              Xây dựng cấu trúc phần mềm, thuật toán phân loại trắc nghiệm RIASEC và dữ liệu hướng nghiệp số cho học sinh THPT năm 2027.
-            </p>
-          </div>
-
-          <div className="md:col-span-6 space-y-2 md:pl-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300 uppercase tracking-wider">
-              <Users className="w-4 h-4 text-emerald-400" />
-              <span>Nhóm học sinh thực hiện nghiên cứu</span>
-            </div>
-            <div className="space-y-2 pt-1">
-              <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
-                <span className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center justify-center font-bold text-xs shrink-0">
-                  1
-                </span>
-                <div>
-                  <h4 className="text-sm font-bold text-white">Lê Quốc Anh</h4>
-                  <span className="text-[11px] text-slate-300">Học sinh nghiên cứu khảo sát & tổng hợp dữ liệu</span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 p-2.5 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
-                <span className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center justify-center font-bold text-xs shrink-0">
-                  2
-                </span>
-                <div>
-                  <h4 className="text-sm font-bold text-white">Lê Thiên Tường</h4>
-                  <span className="text-[11px] text-slate-300">Học sinh nghiên cứu phương án tuyển sinh 2027 & RIASEC</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Data Reliability Disclaimer */}
+      <DataDisclaimer bordered />
 
       {/* Call to action */}
       <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">

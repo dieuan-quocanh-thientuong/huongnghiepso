@@ -43,6 +43,18 @@ export interface MajorProgram {
   employmentOutlook: string;
 }
 
+export interface UniversityCampus {
+  name: string;
+  address: string;
+  role?: 'main' | 'campus' | 'branch';
+}
+
+export type VerificationStatus =
+  | 'verified_updated'
+  | 'verified_unchanged'
+  | 'unverified'
+  | 'manual_check';
+
 export interface University {
   id: string;
   code: string;
@@ -54,6 +66,7 @@ export interface University {
   typeLabel: string;
   city: string;
   address: string;
+  campuses?: UniversityCampus[];
   website: string;
   tuitionPerYear: string;
   benchmarkRange: string;
@@ -65,6 +78,12 @@ export interface University {
   dormitoryInfo: string;
   programs: MajorProgram[];
   contactPhone: string;
+  contactPhoneNote?: string;
+  secondaryPhones?: string[];
+  verificationSourceUrl?: string;
+  verifiedAt?: string;
+  verificationStatus?: VerificationStatus;
+  verificationNote?: string;
 }
 
 export type ActivePage = 'home' | 'quiz' | 'results' | 'universities' | 'guide' | 'compare';

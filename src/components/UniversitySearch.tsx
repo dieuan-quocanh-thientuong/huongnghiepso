@@ -3,15 +3,16 @@ import { University } from '../types/admissions';
 import { UNIVERSITIES_DATA } from '../data/universitiesData';
 import {
   Search,
-  SlidersHorizontal,
   Bookmark,
   MapPin,
+  Phone,
   ArrowRight,
   ExternalLink,
   RotateCcw,
   Scale,
-  Sparkles,
 } from 'lucide-react';
+import { DataDisclaimer } from './DataDisclaimer';
+import { PhoneLinks } from './PhoneLinks';
 
 interface UniversitySearchProps {
   onSelectUniversity: (uni: University) => void;
@@ -75,6 +76,12 @@ export const UniversitySearch: React.FC<UniversitySearchProps> = ({
         const matchesShort = uni.shortName.toLowerCase().includes(term);
         const matchesCode = uni.code.toLowerCase().includes(term);
         const matchesCity = uni.city.toLowerCase().includes(term);
+        const matchesAddress = uni.address.toLowerCase().includes(term);
+        const matchesCampuses = uni.campuses?.some(
+          (c) =>
+            c.address.toLowerCase().includes(term) ||
+            c.name.toLowerCase().includes(term)
+        );
         const matchesMajors = uni.featuredMajors.some((m) =>
           m.toLowerCase().includes(term)
         );
@@ -82,7 +89,7 @@ export const UniversitySearch: React.FC<UniversitySearchProps> = ({
           p.name.toLowerCase().includes(term) || p.code.includes(term)
         );
 
-        if (!matchesName && !matchesShort && !matchesCode && !matchesCity && !matchesMajors && !matchesPrograms) {
+        if (!matchesName && !matchesShort && !matchesCode && !matchesCity && !matchesAddress && !matchesCampuses && !matchesMajors && !matchesPrograms) {
           return false;
         }
       }
@@ -297,9 +304,16 @@ export const UniversitySearch: React.FC<UniversitySearchProps> = ({
 
                   {/* Location & Key figures */}
                   <div className="space-y-1.5 text-xs text-slate-600">
-                    <div className="flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      <span className="line-clamp-1">{uni.city}</span>
+                    <div className="flex items-start gap-1.5" title={uni.address}>
+                      <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                      <span className="line-clamp-1">{uni.address}</span>
+                    </div>
+
+                    <div className="flex items-start gap-1.5">
+                      <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <span className="line-clamp-1">
+                        <PhoneLinks value={uni.contactPhone} />
+                      </span>
                     </div>
 
                     <div className="flex items-baseline justify-between pt-1 border-t border-slate-100">
@@ -341,35 +355,52 @@ export const UniversitySearch: React.FC<UniversitySearchProps> = ({
                 </div>
 
                 {/* Actions bottom row */}
-                <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                  <button
-                    onClick={() => onSelectUniversity(uni)}
-                    className="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-                  >
-                    <span>Xem chi tiết</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-
-                  <div className="flex items-center gap-2">
+                <div className="pt-4 mt-4 border-t border-slate-100 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
                     <button
-                      onClick={() => onCompareToggle(uni)}
-                      className={`text-xs px-2.5 py-1.5 rounded-lg border font-medium transition-colors cursor-pointer ${
-                        isCompared
-                          ? 'bg-sky-50 border-sky-300 text-sky-800 font-semibold'
-                          : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                      }`}
+                      onClick={() => onSelectUniversity(uni)}
+                      className="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                     >
-                      {isCompared ? '✓ Đang so sánh' : '+ So sánh'}
+                      <span>Xem chi tiết</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
 
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => onCompareToggle(uni)}
+                        className={`text-xs px-2.5 py-1.5 rounded-lg border font-medium transition-colors cursor-pointer ${
+                          isCompared
+                            ? 'bg-sky-50 border-sky-300 text-sky-800 font-semibold'
+                            : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                        }`}
+                      >
+                        {isCompared ? '✓ Đang so sánh' : '+ So sánh'}
+                      </button>
+
+                      <a
+                        href={uni.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1.5 text-slate-400 hover:text-slate-600 transition-colors"
+                        title="Website tuyển sinh"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+                    <span>
+                      {uni.verifiedAt ? `Kiểm tra: ${uni.verifiedAt}` : 'Đã kiểm tra'}
+                    </span>
                     <a
-                      href={uni.website}
+                      href={uni.verificationSourceUrl || uni.website}
                       target="_blank"
-                      rel="noreferrer"
-                      className="p-1.5 text-slate-400 hover:text-slate-600 transition-colors"
-                      title="Website tuyển sinh"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-900 hover:underline font-medium"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Nguồn chính thức</span>
+                      <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
                 </div>
@@ -396,6 +427,9 @@ export const UniversitySearch: React.FC<UniversitySearchProps> = ({
           </button>
         </div>
       )}
+
+      {/* Data Reliability Disclaimer */}
+      <DataDisclaimer bordered />
 
       {/* Floating Compare Tray (when 1 or more schools added to compare) */}
       {compareList.length > 0 && (
