@@ -1,7 +1,6 @@
 import React from 'react';
 import { ActivePage } from '../types/admissions';
 import { Compass, Search, BookOpen, GraduationCap, Building2, CheckCircle2, ArrowRight, UserCheck, Users } from 'lucide-react';
-import heroImage from '../assets/images/hero_admissions_guidance_1791642402572.jpg';
 
 interface HeroSectionProps {
   setActivePage: (page: ActivePage) => void;
@@ -80,14 +79,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Right Column: Hero Visual Photography */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-slate-100 aspect-16/10 lg:aspect-4/3">
+              <div className="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-slate-100 aspect-16/10">
                 <img
-                  src={heroImage}
-                  alt="Học sinh THPT Châu Thị Tế thảo luận chọn ngành đại học"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/H_c_T_p_C_ng_Ngh__T__ng_Lai_d5ee2382.png`}
+                  alt="Học sinh THPT Châu Thị Tế khám phá sở thích nghề nghiệp và tra cứu tuyển sinh"
+                  className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent flex items-end p-5">
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent flex items-end p-5">
                   <div className="text-white space-y-1">
                     <p className="text-xs font-medium text-emerald-300">
                       Tự tin bước vào kỳ thi tuyển sinh 2027
